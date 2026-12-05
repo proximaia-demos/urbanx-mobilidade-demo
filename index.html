@@ -40,7 +40,7 @@ ck.querySelector('[data-a]').onclick=function(){try{localStorage.setItem('ck','1
 ck.querySelector('[data-r]').onclick=function(){try{localStorage.setItem('ck','0')}catch(e){}ck.style.display='none'};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
-document.querySelectorAll('[data-rot]').forEach(function(c){var st=c.querySelector('.stage'),sx=null,on=false;
+document.querySelectorAll('[data-rot]').forEach(function(c){var st=c.querySelector('.stage'),sx=null,on=false;if(!st)return;
  function set(v){c.classList.toggle('r1',v)}
  st.addEventListener('pointerdown',function(e){sx=e.clientX;on=true;st.setPointerCapture(e.pointerId)});
  st.addEventListener('pointermove',function(e){if(!on)return;var d=e.clientX-sx;if(Math.abs(d)>30){set(d<0);sx=e.clientX}});
